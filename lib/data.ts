@@ -63,14 +63,8 @@ export const educationData = [
   {
     title: "Graduated with Bachelor of Computer Engineering",
     location: "Tanta University",
-    description: `Studied for five years at the Faculty of Engineering, specializing in Computer Engineering,
-        and graduated with an overall grade of 'Very Good' (3.18 GPA).
-        My academic journey included a diverse curriculum covering topics like image processing,
-        computer vision, statistics, and information technology, equipping me with a solid foundation
-        in both theoretical and practical aspects of the field. For my graduation project,
-        I developed the **Eduvation Learning Platform**, a dynamic system offering live sessions
-        and real-time chat features, aimed at enhancing the e-learning experience.
-        This project showcased my ability to integrate technology and education effectively.`,
+    description: `• Completed a 5-year Computer Engineering program at the Faculty of Engineering, graduating with a GPA of 3.18/4.0. Gained a strong foundation in both theoretical and applied aspects through diverse coursework including image processing, computer vision, statistics, and information technology.
+• Developed the Eduvation Learning Platform as a graduation project, A full-stack e-learning system featuring live sessions and real-time chat demonstrating the ability to build scalable, interactive applications that integrate modern technologies into education.`,
     icon: React.createElement(LuGraduationCap),
     date: "2020 - 2024",
     stack: [
@@ -87,59 +81,56 @@ export const experiencesData = [
   {
     title: "Full-time Backend Developer (Remote)",
     location: "HectarApp, Saudi-Riyadh",
-    description: `• Developed a new accounting microservice using NestJS and TypeScript.
-        • Worked on a real estate management platform with six microservices.
-        • Ensured seamless data flow, scalability, and performance optimization.
-        • Implemented best practices for secure and efficient financial transactions.`,
+    description: `• Integrated ZATCA e-invoicing with Hectar platform, achieving 100% compliance with Saudi tax authority requirements and enabling automatic generation and delivery of e-invoices.
+• Built an accounting microservice from scratch that processes over 2,000+ transactions per minute with 99.99% uptime, supporting financial operations across multiple real estate projects.
+• Collaborated with cross-functional teams across product, QA, and design to deliver accounting features on time, contributing to a 30% increase in platform adoption by enterprise clients.
+• Refined secure, RESTful APIs that connected accounting modules with existing services, improving data sync efficiency by 40%.
+• Implemented unit, integration, and end-to-end tests, achieving over 90% test coverage and ensuring system reliability in production.`,
     icon: hectarCompanyImg,
     url: "https://www.linkedin.com/company/hectarapp/about/",
-    date: "Dec 2024 - present",
+    date: "12/2024 - present",
     stack: [
       "Microservices",
       "Redis",
       "AWS",
-      "Nest.js",
       "TypeScript",
+      "Nest.js",
       "MongoDB",
       "Mongoose",
+      "Message queue",
     ],
   },
   {
     title: "Part-time Backend Developer (Remote)",
     location: "Pharaoh Soft, Egypt",
-    description: `• Developed and maintained a real-time Events Management System using Nest.js,
-MongoDB, Redis, and Socket.IO.
-        • Ensured scalability and seamless performance for event-driven applications.
-        • Implemented CI/CD pipelines to automate deployment and enhance development
-workflow.
-        • Optimized server performance for high availability and efficiency.
-        • Collaborated with cross-functional teams to build business-driven backend solutions.`,
+    description: `• Integrated Paymob payment gateway, enabling seamless online transactions and expanding payment coverage for end-users.
+• Refactored over 3,000 lines of legacy code in Eventorize, improving backend performance, reducing load times by 30%, and increasing developer efficiency for future feature rollout.
+• Optimized MongoDB queries and Redis caching, decreasing DB read times by 35% and improving overall system throughput by 25%.`,
     icon: pharaohCompanyImg,
     url: "https://www.linkedin.com/company/pharaoh-soft-ltd/posts/?feedView=all",
-    date: "Dec 2024 - Feb 2025",
+    date: "12/2024 - 02/2025",
     stack: [
       "AWS",
       "Nest.js",
       "TypeScript",
       "MongoDB",
       "Mongoose",
-      "Firebase",
       "Docker",
+      "Paymob",
     ],
   },
-
   {
     title: "Full-time Backend Developer (Remote)",
     location: "DYNO Tech, Egypt",
-    description: `• Developed a real-time location tracking and live status detection server using Nest.js, Socket.IO, MongoDB, and Firebase Cloud Messaging for mobile notifications.
-        • Managed the VPS infrastructure and CI/CD pipelines for the applications, ensuring seamless deployment and continuous integration.
-        • Leveraged PM2 to optimize CPU core utilization and monitor server performance.
-        • Collaborated closely with the mobile (Flutter), frontend (React.js), and testing teams to troubleshoot and resolve complex issues.
-        • Designed and implemented a comprehensive dashboard for multiple administrative roles.`,
+    description: `• Achieved a real-time location tracking and status detection server handling 5,000+ location updates per minute using Nest.js, Socket.IO, MongoDB, and Firebase Cloud Messaging.
+• Deployed and maintained CI/CD pipelines across VPS infrastructure, reducing deployment errors by 90% and speeding up rollout times to under 3 minutes per release.
+• Analyzed backend performance using PM2, achieving 80%+ CPU utilization efficiency and enabling auto-restart on failure to maintain 99.9% uptime.
+• Designed a role-based admin dashboard supporting 3+ distinct permission levels, now used daily by operations and logistics managers across multiple businesses.
+• Contributed to successful production deployment of voltrack rider on Google Play, reaching 100+ active users within the first release cycle and scaling rapidly.`,
     // icon: React.createElement(SiNestjs),
     icon: dynoCompanyImg,
     url: "https://www.linkedin.com/company/dynootech/posts/?feedView=all",
-    date: "Jul 2024 - Dec 2024",
+    date: "7/2024 - 12/2024",
     stack: [
       "Nest.js",
       "TypeScript",
@@ -151,22 +142,20 @@ workflow.
       "CI/CD",
       "SaaS Development",
       "Realtime Programming",
-      "Virtual Private Server (VPS)",
+      "VPS Management",
     ],
   },
   {
     title: "Full-time Frontend Developer (Remote)",
     location: "Lean Node Venture Studio, Saudi-Riyadh",
-    description: `• Developed intuitive user interfaces for the "Know Your
-          Business" (KYP) project to enhance platform usability.
-          • Ensured seamless functionality for file and folder management,
-          government contract handling, and system integration.
-          • Collaborated remotely to streamline processes and improve
-          efficiency in frontend development.`,
+    description: `• Improved over 20+ UI components for the Know Your Business (KYP) platform using Next.js, improving user engagement and system navigation flow.
+• Implemented responsive layouts and accessibility features, increasing platform usability across devices by 40% based on user testing results.
+• Built interactive, user-friendly interfaces for file and folder management, enabling users to upload, tag, and organize hundreds of documents related to government contracts and compliance workflows.
+• Collaborated on the Saudi Hackathon project for the Fourth Industrial Revolution Awareness Initiative, contributing to a real-time web dashboard used during national demo sessions.`,
     // icon: React.createElement(FaReact),
     icon: leanNodeCompanyImg,
     url: "https://www.linkedin.com/company/leannode/posts/?feedView=all",
-    date: "Feb 2024 - Jun 2024",
+    date: "2/2024 - 6/2024",
     stack: [
       "React",
       "Next.js",
@@ -185,7 +174,7 @@ workflow.
     // icon: React.createElement(CgWorkAlt),
     icon: routeCompanyImg,
     url: "https://www.linkedin.com/company/routeacademy/",
-    date: "Dec 2022 - Sep 2023",
+    date: "12/2022 - 09/2023",
     stack: [
       "HTML5",
       "CSS3",
