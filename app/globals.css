@@ -2,14 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  --line-color: #e5e7eb;
+@layer base {
+  :focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #c7d2fe;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
+@layer components {
+  .borderBlack {
+    @apply border border-black/10 dark:border-white/10;
+  }
+
+  /* one surface and one chip, used by every card */
+  .surface {
+    @apply rounded-2xl border border-black/[0.07] bg-white shadow-lg shadow-black/[0.04] dark:border-white/10 dark:bg-gray-800/60;
+  }
+
+  .chip {
+    @apply rounded-full border border-black/[0.07] bg-black/[0.04] px-2.5 py-1 text-xs font-medium leading-none text-gray-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-gray-200;
+  }
+
+  .pill {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-black/10 bg-white px-4 text-sm font-medium text-gray-800 transition hover:bg-gray-100 dark:border-white/15 dark:bg-white/10 dark:text-gray-100 dark:hover:bg-white/20;
+  }
 }
 
-.borderBlack {
-  @apply border border-black/10;
+/* Motion only moves content that is already there, so nothing depends on
+   JavaScript to become visible */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .enter {
+    animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(1.5rem) scale(0.97);
+  }
 }

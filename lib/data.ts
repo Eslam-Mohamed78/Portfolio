@@ -1,296 +1,214 @@
-import React from "react";
-import { LuGraduationCap } from "react-icons/lu";
-import ecommerceProjectImg from "@/public/ecommerce-app.png";
-import mernChatProjectImg from "@/public/mern-chat.png";
-import moviesPlatformProjectImg from "@/public/movies-platform.png";
-import gameOverProjectImg from "@/public/game-over.png";
-import ideanestProjectImg from "@/public/ideanest.png";
 import routeCompanyImg from "@/public/routeCompany.jpg";
 import leanNodeCompanyImg from "@/public/leanNodeCompany.jpg";
 import dynoCompanyImg from "@/public/dynoCompany.jpg";
-import reactIcon from "@/public/react.svg";
-import bootstrapIcon from "@/public/bootstrap.svg";
-import chakrauiIcon from "@/public/chakra-ui.svg";
-import cloudinaryIcon from "@/public/cloudinary.svg";
-import expressIcon from "@/public/expressjs.svg";
-import mongodbIcon from "@/public/mongodb.svg";
-// import nextjsIcon from "@/public/nextjs.svg";
-import nodejsIcon from "@/public/nodejs.svg";
-import reduxIcon from "@/public/redux.svg";
-import scssIcon from "@/public/scss.svg";
-import socketioIcon from "@/public/socket-io.svg";
-import stripeIcon from "@/public/stripe.svg";
-import typescriptIcon from "@/public/typescript.svg";
-import nestjsIcon from "@/public/nestjs.svg";
-import redisIcon from "@/public/redis.svg";
-import dockerIcon from "@/public/docker.svg";
-import rapidapiIcon from "@/public/rapid-api.png";
 import pharaohCompanyImg from "@/public/pharaohsoft.jpeg";
 import hectarCompanyImg from "@/public/hectar.png";
+import ecommerceProjectImg from "@/public/ecommerce-app.webp";
+import mernChatProjectImg from "@/public/mern-chat.png";
+import gameOverProjectImg from "@/public/game-over.webp";
+import ideanestProjectImg from "@/public/ideanest.png";
+import type { StaticImageData } from "next/image";
+
+export const siteUrl = "https://eslammohamed.vercel.app";
+
+export const contact = {
+  email: "eslam.mohamed.swe@gmail.com",
+  cv: "https://drive.google.com/file/d/1qH7jetVBm5kvQhnhG3SFsyMNQWhEaJDU/view?usp=drive_link",
+  linkedin: "https://www.linkedin.com/in/eslam-mohamed-hamed/",
+  github: "https://github.com/Eslam-Mohamed78",
+  leetcode: "https://leetcode.com/em7506386/",
+} as const;
 
 export const links = [
-  {
-    name: "Home",
-    hash: "#home",
-  },
-  {
-    name: "About",
-    hash: "#about",
-  },
-  {
-    name: "Experience",
-    hash: "#experience",
-  },
-  {
-    name: "Projects",
-    hash: "#projects",
-  },
-  {
-    name: "Education",
-    hash: "#education",
-  },
-  {
-    name: "Skills",
-    hash: "#skills",
-  },
-  {
-    name: "Contact",
-    hash: "#contact",
-  },
+  { name: "About", hash: "#about" },
+  { name: "Experience", hash: "#experience" },
+  { name: "Projects", hash: "#projects" },
+  { name: "Skills", hash: "#skills" },
+  { name: "Contact", hash: "#contact" },
 ] as const;
 
-export const educationData = [
-  {
-    title: "Graduated with Bachelor of Computer Engineering",
-    location: "Tanta University",
-    description: `• Completed a 5-year Computer Engineering program at the Faculty of Engineering, graduating with a GPA of 3.18/4.0. Gained a strong foundation in both theoretical and applied aspects through diverse coursework including image processing, computer vision, statistics, and information technology.
-• Developed the Eduvation Learning Platform as a graduation project, A full-stack e-learning system featuring live sessions and real-time chat demonstrating the ability to build scalable, interactive applications that integrate modern technologies into education.`,
-    icon: React.createElement(LuGraduationCap),
-    date: "2020 - 2024",
-    stack: [
-      "Software Development",
-      "Teamwork",
-      "Machine Learning",
-      "Computer Vision",
-      "Programming",
-    ],
-  },
-] as const;
+export const education = {
+  degree: "Bachelor of Computer Engineering",
+  school: "Faculty of Engineering, Tanta University",
+  date: "2020 to 2024",
+  project:
+    "Graduation project: Eduvation, a full-stack e-learning platform with live sessions and real-time chat.",
+} as const;
 
 export const experiencesData = [
   {
-    title: "Full-time Backend Developer (Remote)",
-    location: "HectarApp, Saudi-Riyadh",
-    description: `• Integrated ZATCA e-invoicing with Hectar platform, achieving 100% compliance with Saudi tax authority requirements and enabling automatic generation and delivery of e-invoices.
-• Built an accounting microservice from scratch that processes over 2,000+ transactions per minute with 99.99% uptime, supporting financial operations across multiple real estate projects.
-• Collaborated with cross-functional teams across product, QA, and design to deliver accounting features on time, contributing to a 30% increase in platform adoption by enterprise clients.
-• Refined secure, RESTful APIs that connected accounting modules with existing services, improving data sync efficiency by 40%.
-• Implemented unit, integration, and end-to-end tests, achieving over 90% test coverage and ensuring system reliability in production.`,
-    icon: hectarCompanyImg,
+    company: "HectarApp",
+    logo: hectarCompanyImg,
     url: "https://www.linkedin.com/company/hectarapp/about/",
-    date: "12/2024 - present",
-    stack: [
-      "Microservices",
-      "Redis",
-      "AWS",
-      "TypeScript",
-      "Nest.js",
-      "MongoDB",
-      "Mongoose",
-      "Message queue",
-    ],
+    role: "Backend engineer",
+    place: "Riyadh, remote",
+    date: "Jan 2025 to Dec 2026",
+    work: ["Built the accounting microservice.", "Integrated ZATCA e-invoicing.", "Kept accounting in sync with the existing Express services using REST APIs and Bull queues on Redis.", "Documented the architecture and API contracts."],
+    stack: ["NestJS", "TypeScript", "MongoDB", "Redis", "AWS", "Bull"],
   },
   {
-    title: "Part-time Backend Developer (Remote)",
-    location: "Pharaoh Soft, Egypt",
-    description: `• Integrated Paymob payment gateway, enabling seamless online transactions and expanding payment coverage for end-users.
-• Refactored over 3,000 lines of legacy code in Eventorize, improving backend performance, reducing load times by 30%, and increasing developer efficiency for future feature rollout.
-• Optimized MongoDB queries and Redis caching, decreasing DB read times by 35% and improving overall system throughput by 25%.`,
-    icon: pharaohCompanyImg,
+    company: "Pharaoh Soft",
+    logo: pharaohCompanyImg,
     url: "https://www.linkedin.com/company/pharaoh-soft-ltd/posts/?feedView=all",
-    date: "12/2024 - 02/2025",
-    stack: [
-      "AWS",
-      "Nest.js",
-      "TypeScript",
-      "MongoDB",
-      "Mongoose",
-      "Docker",
-      "Paymob",
-    ],
+    role: "Backend engineer, part-time",
+    place: "Cairo, remote",
+    date: "Jan 2025 to Feb 2025",
+    work: ["Integrated the Paymob payment gateway.", "Refactored legacy code in Eventorize.", "Optimized MongoDB queries and Redis caching."],
+    stack: ["NestJS", "TypeScript", "MongoDB", "Redis", "Paymob"],
   },
   {
-    title: "Full-time Backend Developer (Remote)",
-    location: "DYNO Tech, Egypt",
-    description: `• Achieved a real-time location tracking and status detection server handling 5,000+ location updates per minute using Nest.js, Socket.IO, MongoDB, and Firebase Cloud Messaging.
-• Deployed and maintained CI/CD pipelines across VPS infrastructure, reducing deployment errors by 90% and speeding up rollout times to under 3 minutes per release.
-• Analyzed backend performance using PM2, achieving 80%+ CPU utilization efficiency and enabling auto-restart on failure to maintain 99.9% uptime.
-• Designed a role-based admin dashboard supporting 3+ distinct permission levels, now used daily by operations and logistics managers across multiple businesses.
-• Contributed to successful production deployment of voltrack rider on Google Play, reaching 100+ active users within the first release cycle and scaling rapidly.`,
-    // icon: React.createElement(SiNestjs),
-    icon: dynoCompanyImg,
+    company: "DYNO Tech",
+    logo: dynoCompanyImg,
     url: "https://www.linkedin.com/company/dynootech/posts/?feedView=all",
-    date: "7/2024 - 12/2024",
-    stack: [
-      "Nest.js",
-      "TypeScript",
-      "MongoDB",
-      "Mongoose",
-      "Firebase",
-      "Docker",
-      "Socket.io",
-      "CI/CD",
-      "SaaS Development",
-      "Realtime Programming",
-      "VPS Management",
-    ],
+    role: "Backend engineer",
+    place: "Remote",
+    date: "Jul 2024 to Jan 2025",
+    work: ["Built the live tracking server.", "Set up CI/CD.", "Designed a role-based admin dashboard.", "Helped ship the Voltrack rider app to Google Play."],
+    stack: ["NestJS", "Socket.IO", "MongoDB", "Firebase", "Docker"],
   },
   {
-    title: "Full-time Frontend Developer (Remote)",
-    location: "Lean Node Venture Studio, Saudi-Riyadh",
-    description: `• Improved over 20+ UI components for the Know Your Business (KYP) platform using Next.js, improving user engagement and system navigation flow.
-• Implemented responsive layouts and accessibility features, increasing platform usability across devices by 40% based on user testing results.
-• Built interactive, user-friendly interfaces for file and folder management, enabling users to upload, tag, and organize hundreds of documents related to government contracts and compliance workflows.
-• Collaborated on the Saudi Hackathon project for the Fourth Industrial Revolution Awareness Initiative, contributing to a real-time web dashboard used during national demo sessions.`,
-    // icon: React.createElement(FaReact),
-    icon: leanNodeCompanyImg,
+    company: "Lean Node Venture Studio",
+    logo: leanNodeCompanyImg,
     url: "https://www.linkedin.com/company/leannode/posts/?feedView=all",
-    date: "2/2024 - 6/2024",
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind",
-      "Ant Design",
-      "Agile",
-    ],
+    role: "Frontend engineer",
+    place: "Riyadh, remote",
+    date: "Feb 2024 to Jun 2024",
+    work: ["Built Next.js components and document-management screens for the KYP platform.", "Worked on a dashboard for a Saudi hackathon project."],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Ant Design"],
   },
   {
-    title: "Full-Stack (MERN) Internship",
-    location: "Route, Egypt",
-    description: `At Route, I contributed to developing responsive interfaces using HTML, CSS, and JavaScript
-        while optimizing APIs with Node.js and MongoDB for seamless data flow. I collaborated with the team to debug,
-        enhance features, and ensure scalability, improving user experience and system performance.`,
-    // icon: React.createElement(CgWorkAlt),
-    icon: routeCompanyImg,
+    company: "Route",
+    logo: routeCompanyImg,
     url: "https://www.linkedin.com/company/routeacademy/",
-    date: "12/2022 - 09/2023",
-    stack: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React",
-      "Next.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "TypeScript",
-      "Tailwind",
-    ],
+    role: "Intern, frontend then backend",
+    place: "Cairo, remote",
+    date: "Dec 2022 to Sep 2023",
+    work: ["Started on frontend work.", "Moved to backend work with Node.js and MongoDB."],
+    stack: ["JavaScript", "React", "Node.js", "Express", "MongoDB"],
   },
 ] as const;
 
-export const projectsData = [
-  {
-    title: "Full Stack E-Commerce App",
-    description: `Stripe Payment Gateway - Send Email - Generate Invoice - User Cart - Wish List - Protected Routing -
-			Authentication - Authorization - Validation.`,
-    stackIcons: [
-      reactIcon,
-      bootstrapIcon,
-      nodejsIcon,
-      mongodbIcon,
-      cloudinaryIcon,
-      expressIcon,
-      stripeIcon,
-    ],
-    imageUrl: ecommerceProjectImg,
-    videoUrl:
-      "https://res.cloudinary.com/dayeympjm/video/upload/v1696969384/portfolio/ecommerce.mp4",
-    liveDemo: "https://eslam-mohamed78.github.io/E-Commerce-Web-App/",
-    frontendRepo: "https://github.com/Eslam-Mohamed78/E-Commerce-Web-App",
-    repo: "https://github.com/Eslam-Mohamed78/E-Commerce-BackEnd",
-  },
-  {
-    title: "Full Stack Chat App",
-    description: `Main-Features: Real-time chatting, One-to-one chat, Group chat (add & remove members only by admin - update group
-        name - leave group), Notification, Authentication.`,
-    stackIcons: [
-      reactIcon,
-      chakrauiIcon,
-      nodejsIcon,
-      mongodbIcon,
-      cloudinaryIcon,
-      expressIcon,
-      socketioIcon,
-    ],
-    imageUrl: mernChatProjectImg,
-    videoUrl:
-      "https://res.cloudinary.com/dayeympjm/video/upload/v1696970721/portfolio/MERN-Chat-App_ajjscx.mp4",
-    liveDemo: "https://fe-mern-chat.onrender.com/",
-    frontendRepo: "https://github.com/Eslam-Mohamed78/MERN-Chat-App-Frontend",
-    repo: "https://github.com/Eslam-Mohamed78/MERN-Chat-App-Backend",
-  },
-  {
-    title: "Online-Gaming Store",
-    description: `Main Features: Browse gmaes from different categories, platforms, sorts and demo video for each game with full details,
-    Reduxt for state management, Authentication, Vlidation, ProtectedRouting.`,
-    stackIcons: [reactIcon, bootstrapIcon, reduxIcon, scssIcon],
-    imageUrl: gameOverProjectImg,
-    videoUrl:
-      "https://res.cloudinary.com/dayeympjm/video/upload/v1696971446/portfolio/gameover_rfglpp.mp4",
-    liveDemo: "https://eslam-mohamed78.github.io/Game-Over/",
-    repo: "https://github.com/Eslam-Mohamed78/Game-Over",
-  },
-  // {
-  //   title: "Noxe-Movies Platform",
-  //   description: `Main Features: TrendingMovies, TVSeries, Actors, TrendingSlider, TVshow, Authentication, Validation.`,
-  //   stackIcons: [reactIcon, bootstrapIcon, rapidapiIcon],
-  //   imageUrl: moviesPlatformProjectImg,
-  //   videoUrl:
-  //     "https://res.cloudinary.com/dayeympjm/video/upload/v1696970706/portfolio/Noxe-Movies-Platform_o67aal.mp4",
-  //   liveDemo: "https://eslam-mohamed78.github.io/Noxe-Movies-Platform/",
-  //   repo: "https://github.com/Eslam-Mohamed78/Noxe-Movies-Platform",
-  // },
-  {
-    title: "Ideanest_Backend",
-    description: `Main Features: RefreshToken, Localization, Redis-Caching`,
-    stackIcons: [
-      nestjsIcon,
-      typescriptIcon,
-      redisIcon,
-      dockerIcon,
-      mongodbIcon,
-    ],
-    imageUrl: ideanestProjectImg,
-    videoUrl: "",
-    liveDemo: "https://github.com/Eslam-Mohamed78/Ideanest_Backend",
-    repo: "https://github.com/Eslam-Mohamed78/Ideanest_Backend",
-  },
-] as const;
+export type ProjectData = {
+  title: string;
+  context: string;
+  description: string;
+  stack: readonly string[];
+  links: readonly {
+    kind: "code" | "demo" | "video" | "site" | "doc";
+    label: string;
+    url: string;
+  }[];
+} & (
+  | { diagram: "accounting" | "zatca" | "tracking"; image?: never; alt?: never }
+  | { diagram?: never; image: StaticImageData; alt: string }
+);
 
-export const skillsData = [
-  "JavaScript",
-  "Node.js",
-  "Express",
-  "Nest.js",
-  "MongoDB",
-  "Mongoose",
-  "Firebase",
-  "Socket.IO",
-  "Docker",
-  "Redis",
-  "TypeScript",
-  "PostgreSQL",
-  "Git",
-  "VPS",
-  "GitHub",
-  "GraphQL",
-  "Apollo",
-  "RESTful API design",
-  "security principles",
-  "DevOps practices",
-  "Problem-Solving",
-  "Communication",
-  "Team-Work",
+const ZATCA_GUIDELINE =
+  "https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf";
+
+const github = (repo: string) => `${contact.github}/${repo}`;
+const video = (path: string) =>
+  `https://res.cloudinary.com/dayeympjm/video/upload/${path}.mp4`;
+
+export const projectsData: readonly ProjectData[] = [
+  {
+    title: "Hectar Plus Accounting",
+    context: "At HectarApp",
+    description:
+      "A Saudi platform for property companies. I built its accounting service from scratch as a separate microservice, kept in sync with the existing Express services. Built with a team; my part is the accounting service.",
+    stack: ["NestJS", "TypeScript", "MongoDB", "Redis", "AWS", "Bull"],
+    links: [
+      { kind: "site", label: "Visit site", url: "https://hectarplus.com" },
+    ],
+    diagram: "accounting",
+  },
+  {
+    title: "ZATCA E-Invoicing",
+    context: "At HectarApp",
+    description:
+      "Saudi businesses must send their tax invoices to ZATCA, the tax authority, as signed XML. Many developers use a paid provider; I built the integration directly in TypeScript.",
+    stack: ["TypeScript", "XML", "SHA-256", "ECDSA"],
+    links: [
+      { kind: "doc", label: "ZATCA guideline", url: ZATCA_GUIDELINE },
+    ],
+    diagram: "zatca",
+  },
+  {
+    title: "Live Location Tracking",
+    context: "At DYNO Tech",
+    description:
+      "A server that receives rider locations, detects their status and pushes updates in real time. I also set up CI/CD on a VPS and ran it under PM2 with automatic restarts.",
+    stack: ["NestJS", "Socket.IO", "MongoDB", "Firebase Cloud Messaging"],
+    links: [],
+    diagram: "tracking",
+  },
+  {
+    title: "E-Commerce App",
+    context: "Personal project",
+    description:
+      "A full-stack shop with a cart, wish list, Stripe payments, invoices, email and role-based access.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Stripe", "Cloudinary"],
+    links: [
+      { kind: "demo", label: "Demo", url: "https://eslam-mohamed78.github.io/E-Commerce-Web-App/" },
+      { kind: "video", label: "Video", url: video("v1696969384/portfolio/ecommerce") },
+      { kind: "code", label: "Backend code", url: github("E-Commerce-BackEnd") },
+      { kind: "code", label: "Frontend code", url: github("E-Commerce-Web-App") },
+    ],
+    image: ecommerceProjectImg,
+    alt: "Screenshot of the e-commerce app",
+  },
+  {
+    title: "Chat App",
+    context: "Personal project",
+    description:
+      "Real-time one-to-one and group chat with admin-managed membership, notifications and authentication.",
+    stack: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
+    links: [
+      { kind: "demo", label: "Demo", url: "https://fe-mern-chat.onrender.com/" },
+      { kind: "video", label: "Video", url: video("v1696970721/portfolio/MERN-Chat-App_ajjscx") },
+      { kind: "code", label: "Backend code", url: github("MERN-Chat-App-Backend") },
+      { kind: "code", label: "Frontend code", url: github("MERN-Chat-App-Frontend") },
+    ],
+    image: mernChatProjectImg,
+    alt: "Screenshot of the chat app",
+  },
+  {
+    title: "Online Game Store",
+    context: "Personal project",
+    description:
+      "A game browser with categories, platforms, sorting, a demo video for each game and protected routes.",
+    stack: ["React", "Redux", "Bootstrap", "SCSS"],
+    links: [
+      { kind: "demo", label: "Demo", url: "https://eslam-mohamed78.github.io/Game-Over/" },
+      { kind: "video", label: "Video", url: video("v1696971446/portfolio/gameover_rfglpp") },
+      { kind: "code", label: "Code", url: github("Game-Over") },
+    ],
+    image: gameOverProjectImg,
+    alt: "Screenshot of the online game store",
+  },
+  {
+    title: "Ideanest Backend",
+    context: "Personal project",
+    description: "A backend with refresh tokens, localization and Redis caching.",
+    stack: ["NestJS", "TypeScript", "MongoDB", "Redis", "Docker"],
+    links: [{ kind: "code", label: "Code", url: github("Ideanest_Backend") }],
+    image: ideanestProjectImg,
+    alt: "Screenshot of the Ideanest backend repository on GitHub",
+  },
+];
+
+export const skillGroups = [
+  { name: "Languages", skills: ["TypeScript", "JavaScript"] },
+  {
+    name: "Frameworks and APIs",
+    skills: ["Node.js", "NestJS", "Express", "Socket.IO", "REST API design", "GraphQL", "Apollo"],
+  },
+  {
+    name: "Data",
+    skills: ["MongoDB", "Mongoose", "PostgreSQL", "Redis", "Bull", "Firebase"],
+  },
+  {
+    name: "Infrastructure",
+    skills: ["AWS", "Docker", "CI/CD", "VPS", "Git", "GitHub"],
+  },
 ] as const;

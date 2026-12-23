@@ -7,9 +7,8 @@ const nextConfig = {
         hostname: "images.unsplash.com",
       },
     ],
-  },
-  experimental: {
-    serverActions: true,
+    // Next 16 only serves qualities listed here
+    qualities: [75, 95, 100],
   },
 };
 
