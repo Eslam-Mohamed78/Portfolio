@@ -1,46 +1,42 @@
-"use client";
-
-import React from "react";
+import { LuGraduationCap } from "react-icons/lu";
 import SectionHeading from "./section-heading";
-import { motion } from "framer-motion";
-import { useSectionInView } from "@/lib/hooks";
+import { education } from "@/lib/data";
 
 export default function About() {
-  const { ref } = useSectionInView("About");
-
   return (
-    <motion.section
-      ref={ref}
-      className="mb-28 max-w-[45rem] text-center leading-8 sm:mb-40 scroll-mt-28"
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.175 }}
+    <section
       id="about"
+      className="mb-24 w-full max-w-[42rem] scroll-mt-20 text-center leading-8 sm:mb-36 sm:scroll-mt-28"
     >
-      <SectionHeading>About me</SectionHeading>
-      <p className="mb-3">
-        During my degree in{" "}
-        <span className="font-medium">Computer Engineering</span>, I decided to
-        pursue my passion for programming. I enrolled in a coding bootcamp and
-        learned <span className="font-medium">full-stack web development</span>.{" "}
-        <span className="italic">My favorite part of programming</span> is the
-        problem-solving aspect. I <span className="underline">love</span> the
-        feeling of finally figuring out a solution to a problem. My core stack
-        is{" "}
-        <span className="font-medium">
-          Node.js, Nest.js, MongoDB, and PostgreSQL
-        </span>
-        . I am also familiar with TypeScript and Mongoose. I am always looking
-        to learn new technologies. I am currently looking for a{" "}
-        <span className="font-medium">full-time position</span> as a{" "}
-        <span className="font-medium">(Backend)</span> developer.
+      <SectionHeading>About Me</SectionHeading>
+      <p className="mb-4 text-[1.0625rem] sm:text-lg sm:leading-8">
+        I'm a computer engineer from Tanta University who has worked on both
+        frontend and backend, so I know what the people using my APIs need. For
+        the last two years I've worked on accounting and e-invoicing. I'm
+        available for full-time backend roles, remote or with a team in the
+        region.
       </p>
-
       <p>
         <span className="italic">When I'm not coding</span>, I enjoy playing
         video games and doing exercises. I also enjoy{" "}
         <span className="font-medium">learning new things</span>.
       </p>
-    </motion.section>
+
+      <div className="reveal surface mt-10 flex flex-col items-center gap-4 p-5 text-center sm:flex-row sm:items-start sm:p-6 sm:text-left">
+        <span
+          aria-hidden="true"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ecebfd] text-2xl text-indigo-900 dark:bg-white/10 dark:text-indigo-200"
+        >
+          <LuGraduationCap />
+        </span>
+        <div className="leading-relaxed">
+          <h3 className="font-semibold">{education.degree}</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {education.school}, {education.date}
+          </p>
+          <p className="mt-2 text-sm">{education.project}</p>
+        </div>
+      </div>
+    </section>
   );
 }

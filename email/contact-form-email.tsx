@@ -9,8 +9,9 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
-import { Tailwind } from "@react-email/tailwind";
+  Tailwind,
+  pixelBasedPreset,
+} from "react-email";
 
 type ContactFormEmailProps = {
   message: string;
@@ -25,7 +26,7 @@ export default function ContactFormEmail({
     <Html>
       <Head />
       <Preview>New message from your portfolio site</Preview>
-      <Tailwind>
+      <Tailwind config={{ presets: [pixelBasedPreset] }}>
         <Body className="bg-gray-100 text-black">
           <Container>
             <Section className="bg-white borderBlack my-10 px-10 py-4 rounded-md">

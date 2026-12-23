@@ -1,137 +1,94 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
-import { useSectionInView } from "@/lib/hooks";
 import { SiLeetcode } from "react-icons/si";
-import { FaPhoneAlt } from "react-icons/fa";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { useActiveSectionContext } from "@/context/active-section-context";
-import Link from "next/link";
+import { LuMail } from "react-icons/lu";
+import { contact } from "@/lib/data";
 import eslamMohamedImg from "@/public/eslam-mohamed.jpg";
 
+const profiles = [
+  { label: "Email Eslam", url: `mailto:${contact.email}`, Icon: LuMail },
+  { label: "LinkedIn profile", url: contact.linkedin, Icon: BsLinkedin },
+  { label: "GitHub profile", url: contact.github, Icon: FaGithubSquare },
+  { label: "LeetCode profile", url: contact.leetcode, Icon: SiLeetcode },
+];
+
 export default function Intro() {
-  const { ref } = useSectionInView("Home", 0.5);
-  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-
   return (
-    <section
-      ref={ref}
-      id="home"
-      className="mb-28 max-w-[50rem] text-center sm:mb-0 scroll-mt-[100rem]"
-    >
-      <div className="flex items-center justify-center">
+    <section id="home" className="mb-20 max-w-[46rem] text-center sm:mb-0">
+      <div className="enter flex items-center justify-center">
         <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "tween",
-              duration: 0.2,
-            }}
-          >
-            <Image
-              src={eslamMohamedImg}
-              alt="Eslam Mohamed portrait"
-              quality="95"
-              priority={true}
-              className="h-[155px] w-[155px] rounded-full object-cover border-[0.35rem] border-white shadow-xl"
-            />
-          </motion.div>
-
-          <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "spring",
-              stiffness: 125,
-              delay: 0.1,
-              duration: 0.7,
-            }}
-          >
+          <Image
+            src={eslamMohamedImg}
+            alt="Eslam Mohamed portrait"
+            quality={95}
+            priority
+            sizes="168px"
+            className="h-36 w-36 sm:h-[168px] sm:w-[168px] rounded-full object-cover border-[0.35rem] border-white shadow-xl"
+          />
+          <span aria-hidden="true" className="absolute bottom-0 right-0 text-4xl">
             👋
-          </motion.span>
+          </span>
         </div>
       </div>
 
-      <motion.h1
-        className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <span className="font-bold">Hello, I'm Eslam Mohamed.</span> I'm a{" "}
-        <span className="font-bold">Backend developer</span> passionate about
-        building scalable and real-time systems. I enjoy building{" "}
-        <span className="italic">sites & apps</span>. I specialize in{" "}
-        <span className="underline">Node.js (Nest.js)</span>.
-      </motion.h1>
+      <h1 className="enter mb-7 mt-5 sm:mb-8 sm:mt-6">
+        <span className="block text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+          Hello, I'm Eslam Mohamed.
+        </span>{" "}
+        <span className="mx-auto mt-4 block max-w-[40rem] text-lg leading-relaxed text-gray-800 sm:text-[1.375rem] dark:text-gray-100">
+          I'm a backend engineer working in{" "}
+          <span className="whitespace-nowrap font-semibold underline decoration-2 underline-offset-4">
+            Node.js and NestJS
+          </span>
+          , building accounting, e&#8209;invoicing and real&#8209;time systems.
+        </span>
+      </h1>
 
-      <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.1,
-        }}
-      >
-        <Link
-          href="#contact"
-          className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition"
-          onClick={() => {
-            setActiveSection("Contact");
-            setTimeOfLastClick(Date.now());
-          }}
-        >
-          Contact me here{" "}
-          <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
-        </Link>
+      <div className="enter flex flex-col items-center justify-center gap-3 font-medium [animation-delay:60ms] sm:flex-row sm:gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="#contact"
+            className="group flex min-h-[3rem] items-center gap-2 rounded-full bg-gray-900 px-4 text-[0.9375rem] text-white transition hover:scale-105 hover:bg-gray-950 active:scale-100 sm:px-7 sm:text-base dark:bg-gray-100 dark:text-gray-950 dark:hover:bg-white"
+          >
+            Contact me here
+            <BsArrowRight
+              aria-hidden="true"
+              className="opacity-70 transition group-hover:translate-x-1"
+            />
+          </a>
+          <a
+            className="group flex min-h-[3rem] items-center gap-2 rounded-full bg-white px-4 text-[0.9375rem] transition hover:scale-105 active:scale-100 sm:px-7 sm:text-base borderBlack dark:bg-white/10"
+            href={contact.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download CV
+            <HiDownload
+              aria-hidden="true"
+              className="opacity-60 transition group-hover:translate-y-0.5"
+            />
+          </a>
+        </div>
 
-        <a
-          className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
-          href="https://drive.google.com/file/d/1qH7jetVBm5kvQhnhG3SFsyMNQWhEaJDU/view?usp=drive_link"
-          target="_blank"
-          // download
-        >
-          Download CV{" "}
-          <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://www.linkedin.com/in/eslam-mohamed-hamed/"
-          target="_blank"
-        >
-          <BsLinkedin />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://github.com/Eslam-Mohamed78"
-          target="_blank"
-        >
-          <FaGithubSquare />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://leetcode.com/em7506386/"
-          target="_blank"
-        >
-          <SiLeetcode />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="tel:+201157445867"
-          target="_blank"
-        >
-          <FaPhoneAlt />
-        </a>
-      </motion.div>
+        <ul className="flex gap-2">
+          {profiles.map(({ label, url, Icon }) => (
+            <li key={label}>
+              <a
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-gray-700 transition hover:scale-110 hover:text-gray-950 active:scale-100 borderBlack dark:bg-white/10 dark:text-gray-200 dark:hover:text-white"
+                href={url}
+                aria-label={label}
+                {...(url.startsWith("mailto:")
+                  ? {}
+                  : { target: "_blank", rel: "noopener noreferrer" })}
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
